@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Content Engine · Tajé Thomas AI Portfolio</title>
+  <meta name="theme-color" content="#0a0e1c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <a class="brand" href="/"><span class="mark">T</span><span>Tajé Thomas <b>AI Portfolio</b></span></a>
+      <div class="nav-right"><span class="live-pill"><i></i>Live demo</span><span class="by">Powered by Claude</span></div>
+    </nav>
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">05 · Marketing</span>
+        <h1>AI Content <span class="grad">Engine</span></h1>
+        <p class="lead">A short brief in, platform-ready posts out: captions, scripts, emails and ads written in the brand's own voice.</p>
+        <ul class="hero-points"><li>Up to 6 platforms</li><li>Character limits checked</li><li>7-day content calendar</li></ul>
+      </div>
+    </div>
+  </header>
+
+  <main class="page layout">
+    <form class="brief card" id="brief">
+      <h2 class="section-title">Your brief</h2>
+      <div class="presets">
+        <span class="muted small">Try a sample:</span>
+        <button type="button" class="btn small secondary" data-preset="barber">Barbershop</button>
+        <button type="button" class="btn small secondary" data-preset="solar">Solar company</button>
+        <button type="button" class="btn small secondary" data-preset="food">Jerk restaurant</button>
+      </div>
+      <div class="field"><label for="business">Business name *</label><input id="business" maxlength="80" required /></div>
+      <div class="field"><label for="offer">What are you promoting? *</label><textarea id="offer" rows="3" maxlength="400" required placeholder="e.g. Back-to-school haircut special, kids cuts JMD 1,200 all August"></textarea></div>
+      <div class="field"><label for="audience">Who is it for?</label><input id="audience" maxlength="300" placeholder="e.g. Parents in Kingston with school-age kids" /></div>
+      <div class="field"><label for="goal">Goal</label><input id="goal" maxlength="300" placeholder="e.g. Fill weekday appointments" /></div>
+      <div class="row2">
+        <div class="field"><label for="voice">Brand voice</label><select id="voice"></select></div>
+        <div class="field"><label for="location">Location</label><input id="location" maxlength="80" value="Kingston, Jamaica" /></div>
+      </div>
+      <div class="field"><label for="extra">Anything else?</label><input id="extra" maxlength="500" placeholder="Hashtags you use, words to avoid, phone number..." /></div>
+      <div class="field"><label>Platforms (up to 6)</label><div class="platforms" id="platforms"></div></div>
+      <div class="actions">
+        <button class="btn" id="genBtn">✨ Write posts</button>
+        <button class="btn secondary" type="button" id="calBtn">📅 7-day calendar</button>
+      </div>
+      <div id="formStatus" class="muted small"></div>
+    </form>
+
+    <section class="results" id="results">
+      <div class="placeholder card">
+        <div class="ph-art" aria-hidden="true"><span>📸</span><span>🎵</span><span>✉️</span></div>
+        <h2>Your content appears here</h2>
+        <p class="muted">Pick a sample brief or write your own. Each piece comes with a character count, a visual idea and quick edit buttons.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span><span class="mark sm">T</span>Built by <strong>Tajé Thomas</strong> · AI automation portfolio</span><span>Powered by Claude · All demo data is fictional</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+# Social Media Content Engine
+
+Fill in a short brief (business, offer, audience, voice) and get ready-to-post content for up to six platforms at once: Instagram, Facebook, TikTok, LinkedIn, X, WhatsApp status, email and Google Ads. It can also plan a 7-day posting calendar and rewrite any piece on request.
+
+Part of Tajé Thomas's AI portfolio. Powered by Claude.
+
+**Live demo:** https://taje-content-engine.vercel.app  
+**Portfolio pillar:** AI & Software Systems  
+**More of my work:** [all projects](https://github.com/tret234/Taje_P_A_Thomas_AI_Systems_Portfolio)
+
+![Screenshot](docs/screenshot.jpg)
+
+## How it works
+
+- Claude returns a structured content pack as structured output (a JSON schema), so each piece has a hook, body, call to action, hashtags and an image idea.
+- Character counts are checked in code against each platform's limit (for example 280 for X, 90 for a Google Ads description) and over-limit pieces are flagged.
+- Brand voices (friendly, professional, bold, playful, luxury, Caribbean warm) and presets for a barber, a solar company and a restaurant make it quick to demo.
+- Past packs are saved in Postgres (Neon) and can be reopened.
+
+## Run it locally
+
+```bash
+npm install
+cp .env.example .env   # then add your ANTHROPIC_API_KEY
+export $(grep -v '^#' .env | xargs)   # or set the variables another way
+npm start
+```
+
+Open http://localhost:3005
+
+## Settings
+
+See `.env.example`. `ANTHROPIC_API_KEY` and `DATABASE_URL` are required.
+
+## API
+
+- `GET /api/meta`
+- `POST /api/generate` {brief, platforms}
+- `POST /api/calendar` {brief, platforms}
+- `POST /api/rewrite` {text, instruction, platform}
+- `GET /api/history`, `GET /api/history/:id`
+- `GET /health`
+
+## Deploy
+
+Import this repository into Vercel as a new project and leave **Root Directory** empty. Add `ANTHROPIC_API_KEY` (your Claude key) and `DATABASE_URL` (a Neon pooled connection string), then deploy. The app creates its own tables on the first visit. Optional: `CLAUDE_MODEL`, `RATE_LIMIT_MAX` and `RATE_LIMIT_WINDOW_MIN`.
+
+## Rebuild or extend it with Claude Code
+
+`CLAUDE_CODE_PROMPT.md` has the prompt that describes this app, ready to paste into Claude Code.
+
+## Built with
+
+| | |
+|---|---|
+| **Languages** | JavaScript, HTML, CSS, SQL |
+| **Tools** | Node.js 24, Express 5, Anthropic SDK (Claude API), Neon Postgres (pg), Vercel Functions, Claude structured outputs (JSON schema) |
+| **Architecture** | Brief form → Express 5 API on Vercel Functions → Claude returns posts as structured JSON → length limits checked per platform in code → 7-day calendar → Neon Postgres |
