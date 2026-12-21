@@ -17,6 +17,12 @@ Part of Tajé Thomas's AI portfolio. Powered by Claude.
 - Brand voices (friendly, professional, bold, playful, luxury, Caribbean warm) and presets for a barber, a solar company and a restaurant make it quick to demo.
 - Past packs are saved in Postgres (Neon) and can be reopened.
 
+## Demo mode and shared interface
+
+- **Works without a key.** `GET /api/ai-status` tells the page whether `ANTHROPIC_API_KEY` is set. Without it, the header shows "Demo mode", a short note explains that the AI steps are paused, and any AI button opens a friendly explanation instead of a bare error.
+- **All 11 apps menu** in the header links every live demo in the portfolio.
+- **Polish:** a slow-moving light in the hero, cards that fade in and light up under the pointer, phone-safe layouts, and a footer linking the other apps. The shared files are `public/ui.js` and `public/base.css`.
+
 ## Run it locally
 
 ```bash
