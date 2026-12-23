@@ -4,7 +4,8 @@
 const express = require('express');
 const path = require('path');
 const crypto = require('crypto');
-const { MODEL, getClient, textOf, structured, errorHandler } = require('./lib/claude');
+const { MODEL, getClient, textOf, structured, errorHandler, useDemo, aiStatus } = require('./lib/claude');
+useDemo(require('./demo'));
 const { createStore, dataMiddleware } = require('./lib/store');
 const { rateLimit } = require('./lib/ratelimit');
 const { report } = require('./lib/dashboard');
@@ -134,7 +135,7 @@ const app = express();
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '50kb' }));
 app.use(express.static(path.join(__dirname, 'public'))); // local only: on Vercel, public/ is served by the CDN
-app.get('/api/ai-status', (req, res) => res.json({ ai: Boolean(process.env.ANTHROPIC_API_KEY) }));
+app.get('/api/ai-status', (req, res) => res.json(aiStatus()));
 app.use(dataMiddleware());
 
 app.get('/api/meta', (req, res) => {

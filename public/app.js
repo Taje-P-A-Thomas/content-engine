@@ -133,7 +133,9 @@ document.querySelector('.presets').addEventListener('click', (e) => {
   const defaults = ['instagram', 'facebook', 'tiktok', 'whatsapp'];
   meta.platforms.forEach((p) => { platformsMeta[p.id] = p; });
   $('platforms').innerHTML = meta.platforms.map((p) => `<label><input type="checkbox" value="${esc(p.id)}" ${defaults.includes(p.id) ? 'checked' : ''}/> ${esc(p.label)}</label>`).join('');
+  const LIMIT_MSG = 'Up to 6 platforms at a time.';
   $('platforms').addEventListener('change', (e) => {
-    if (chosenPlatforms().length > 6) { e.target.checked = false; statusEl.textContent = 'Up to 6 platforms at a time.'; }
+    if (chosenPlatforms().length > 6) { e.target.checked = false; statusEl.textContent = LIMIT_MSG; }
+    else if (statusEl.textContent === LIMIT_MSG) statusEl.textContent = ''; // back within the limit: clear the warning
   });
 })();
