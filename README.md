@@ -1,5 +1,7 @@
 # Social Media Content Engine
 
+![CI](https://github.com/Taje-P-A-Thomas/content-engine/actions/workflows/ci.yml/badge.svg)
+
 Fill in a short brief (business, offer, audience, voice) and get ready-to-post content for up to six platforms at once: Instagram, Facebook, TikTok, LinkedIn, X, WhatsApp status, email and Google Ads. It can also plan a 7-day posting calendar and rewrite any piece on request.
 
 Part of Tajé Thomas's AI portfolio. Powered by Claude.
@@ -67,3 +69,8 @@ Import this repository into Vercel as a new project and leave **Root Directory**
 | **Languages** | JavaScript, HTML, CSS, SQL |
 | **Tools** | Node.js 24, Express 5, Anthropic SDK (Claude API), Neon Postgres (pg), Vercel Functions, Claude structured outputs (JSON schema) |
 | **Architecture** | Brief form → Express 5 API on Vercel Functions → Claude returns posts as structured JSON → length limits checked per platform in code → 7-day calendar → Neon Postgres |
+
+## Checks
+
+- `npm run lint` and `npm run format:check`: ESLint and Prettier
+- `npm test`: unit tests, plus the end-to-end smoke test when `TEST_DATABASE_URL` points at an empty Postgres database (CI runs it on Postgres 16)
