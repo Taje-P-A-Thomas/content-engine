@@ -16,14 +16,44 @@ const PORT = process.env.PORT || 3005;
 const db = createStore('content', { history: [] }, { daily: ['history'] });
 
 const PLATFORMS = {
-  instagram: { label: 'Instagram caption', limit: 2200, guide: 'Hook in the first line, short paragraphs, 3-8 relevant hashtags, emoji used sparingly.' },
-  facebook: { label: 'Facebook post', limit: 2000, guide: 'Conversational, community feel, clear call to action, 0-3 hashtags.' },
-  tiktok: { label: 'TikTok / Reels script', limit: 2200, guide: 'Body is a 20-40 second script: HOOK (first 2 seconds), 3-5 quick beats with on-screen text cues in [brackets], CTA. Title is the caption.' },
-  linkedin: { label: 'LinkedIn post', limit: 3000, guide: 'Professional but human, a short story or insight, line breaks for skimming, 0-3 hashtags.' },
+  instagram: {
+    label: 'Instagram caption',
+    limit: 2200,
+    guide: 'Hook in the first line, short paragraphs, 3-8 relevant hashtags, emoji used sparingly.',
+  },
+  facebook: {
+    label: 'Facebook post',
+    limit: 2000,
+    guide: 'Conversational, community feel, clear call to action, 0-3 hashtags.',
+  },
+  tiktok: {
+    label: 'TikTok / Reels script',
+    limit: 2200,
+    guide:
+      'Body is a 20-40 second script: HOOK (first 2 seconds), 3-5 quick beats with on-screen text cues in [brackets], CTA. Title is the caption.',
+  },
+  linkedin: {
+    label: 'LinkedIn post',
+    limit: 3000,
+    guide: 'Professional but human, a short story or insight, line breaks for skimming, 0-3 hashtags.',
+  },
   x: { label: 'X (Twitter) post', limit: 280, guide: 'One punchy post under 280 characters including hashtags.' },
-  whatsapp: { label: 'WhatsApp broadcast', limit: 700, guide: 'Short, personal, WhatsApp formatting (*bold*), one clear action, no hashtags.' },
-  email: { label: 'Email', limit: 2500, guide: 'Title is the subject line (under 60 characters). Body is a short email with greeting, 2-3 short paragraphs and a CTA.' },
-  google_ads: { label: 'Google search ad', limit: 90, guide: 'Title is a headline of max 30 characters. Body is a description of max 90 characters. No hashtags.' },
+  whatsapp: {
+    label: 'WhatsApp broadcast',
+    limit: 700,
+    guide: 'Short, personal, WhatsApp formatting (*bold*), one clear action, no hashtags.',
+  },
+  email: {
+    label: 'Email',
+    limit: 2500,
+    guide:
+      'Title is the subject line (under 60 characters). Body is a short email with greeting, 2-3 short paragraphs and a CTA.',
+  },
+  google_ads: {
+    label: 'Google search ad',
+    limit: 90,
+    guide: 'Title is a headline of max 30 characters. Body is a description of max 90 characters. No hashtags.',
+  },
 };
 const TITLE_LIMITS = { google_ads: 30, email: 60 };
 const VOICES = ['friendly', 'professional', 'bold', 'playful', 'luxury', 'caribbean warm'];
@@ -41,7 +71,10 @@ const packTool = {
           type: 'object',
           properties: {
             platform: { type: 'string', enum: Object.keys(PLATFORMS) },
-            title: { type: 'string', description: 'Headline, subject line or caption title. Empty string if the platform has none.' },
+            title: {
+              type: 'string',
+              description: 'Headline, subject line or caption title. Empty string if the platform has none.',
+            },
             body: { type: 'string' },
             hashtags: { type: 'array', items: { type: 'string' } },
             cta: { type: 'string', description: 'The call to action used.' },
@@ -61,7 +94,7 @@ const calendarTool = {
   input_schema: {
     type: 'object',
     properties: {
-      theme: { type: 'string', description: 'The week\'s theme in one sentence.' },
+      theme: { type: 'string', description: "The week's theme in one sentence." },
       days: {
         type: 'array',
         items: {
@@ -84,7 +117,10 @@ const calendarTool = {
 };
 
 function cleanBrief(b = {}) {
-  const s = (v, n) => String(v || '').trim().slice(0, n);
+  const s = (v, n) =>
+    String(v || '')
+      .trim()
+      .slice(0, n);
   const brief = {
     business: s(b.business, 80),
     offer: s(b.offer, 400),
@@ -95,7 +131,11 @@ function cleanBrief(b = {}) {
     contact: s(b.contact, 120),
     extra: s(b.extra, 500),
   };
-  if (!brief.business || !brief.offer) { const e = new Error('Business name and what you are promoting are required.'); e.status = 400; throw e; }
+  if (!brief.business || !brief.offer) {
+    const e = new Error('Business name and what you are promoting are required.');
+    e.status = 400;
+    throw e;
+  }
   return brief;
 }
 
@@ -124,7 +164,8 @@ const SYSTEM = `You are a senior social media copywriter for small businesses in
 // the brief's contact (or are dropped with the words that lead into them), "[FIRST NAME]" becomes "there",
 // and a line that still holds a placeholder for a missing fact (price, date, quote...) is left out.
 // TikTok on-screen cues such as "[Text: Fridays only]" are not placeholders and stay.
-const PH_WORDS = 'NUMBER|PHONE|WHATSAPP|LINK|URL|WEBSITE|SITE|BOOKING|EMAIL|E-MAIL|ADDRESS|PRICE|COST|DATE|DAY|TIME|AMOUNT|NAME|QUOTE|HANDLE|LOCATION|CODE|DISCOUNT|PERCENT|OFFER|DETAILS?|INSERT|CONTACT|HOURS|DEADLINE|TESTIMONIAL';
+const PH_WORDS =
+  'NUMBER|PHONE|WHATSAPP|LINK|URL|WEBSITE|SITE|BOOKING|EMAIL|E-MAIL|ADDRESS|PRICE|COST|DATE|DAY|TIME|AMOUNT|NAME|QUOTE|HANDLE|LOCATION|CODE|DISCOUNT|PERCENT|OFFER|DETAILS?|INSERT|CONTACT|HOURS|DEADLINE|TESTIMONIAL';
 const PH_SRC = `\\[(?=[^\\]a-z]*\\b(?:${PH_WORDS})\\b)[A-Z0-9][A-Z0-9 /&'’._+%-]{0,40}\\]`;
 const PH = () => new RegExp(PH_SRC, 'g');
 const hasPH = (s) => new RegExp(PH_SRC).test(s);
@@ -143,16 +184,37 @@ function readyToPost(text, brief = {}) {
       });
     }
     // No contact to put in: drop the placeholder together with the little words that lead into it.
-    out = out.replace(new RegExp(`(?:\\s+(?:at|on|via|through|to|call|text)\\s+|\\s*[:–-]\\s*|\\s+)${PH_SRC}`, 'g'), (m) => (CONTACT_PH.test(m) ? '' : m));
-    return out.replace(/\s+([.!?,])/g, '$1').replace(/[ \t]{2,}/g, ' ').replace(/\s*:\s*$/, '');
+    out = out.replace(
+      new RegExp(`(?:\\s+(?:at|on|via|through|to|call|text)\\s+|\\s*[:–-]\\s*|\\s+)${PH_SRC}`, 'g'),
+      (m) => (CONTACT_PH.test(m) ? '' : m),
+    );
+    return out
+      .replace(/\s+([.!?,])/g, '$1')
+      .replace(/[ \t]{2,}/g, ' ')
+      .replace(/\s*:\s*$/, '');
   });
   // A line that still needs a missing fact (price, date, customer quote...) is left out.
-  let out = lines.filter((l) => !hasPH(l)).join('\n').replace(/\n{3,}/g, '\n\n').trim();
-  if (!out) out = lines.join(' ').replace(PH(), '').replace(/[ \t]{2,}/g, ' ').trim();
+  let out = lines
+    .filter((l) => !hasPH(l))
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  if (!out)
+    out = lines
+      .join(' ')
+      .replace(PH(), '')
+      .replace(/[ \t]{2,}/g, ' ')
+      .trim();
   return out;
 }
 function readyPiece(p, brief) {
-  return { ...p, title: readyToPost(p.title, brief), body: readyToPost(p.body, brief), cta: readyToPost(p.cta, brief), image_idea: readyToPost(p.image_idea, brief) };
+  return {
+    ...p,
+    title: readyToPost(p.title, brief),
+    body: readyToPost(p.body, brief),
+    cta: readyToPost(p.cta, brief),
+    image_idea: readyToPost(p.image_idea, brief),
+  };
 }
 
 function checkLimits(piece) {
@@ -179,7 +241,11 @@ app.get('/api/ai-status', (req, res) => res.json(aiStatus()));
 app.use(dataMiddleware());
 
 app.get('/api/meta', (req, res) => {
-  res.json({ model: MODEL, voices: VOICES, platforms: Object.entries(PLATFORMS).map(([id, p]) => ({ id, label: p.label, limit: p.limit })) });
+  res.json({
+    model: MODEL,
+    voices: VOICES,
+    platforms: Object.entries(PLATFORMS).map(([id, p]) => ({ id, label: p.label, limit: p.limit })),
+  });
 });
 
 app.post('/api/generate', rateLimit({ max: 20 }), async (req, res, next) => {
@@ -191,17 +257,30 @@ app.post('/api/generate', rateLimit({ max: 20 }), async (req, res, next) => {
       system: SYSTEM,
       tool: packTool,
       maxTokens: 4000,
-      messages: [{
-        role: 'user',
-        content: `${briefText(brief)}\n\nWrite exactly one piece for each of these platforms, in this order:\n${platforms.map((p) => `- ${p}: ${PLATFORMS[p].label}. ${PLATFORMS[p].guide} Limit: ${PLATFORMS[p].limit} characters.`).join('\n')}`,
-      }],
+      messages: [
+        {
+          role: 'user',
+          content: `${briefText(brief)}\n\nWrite exactly one piece for each of these platforms, in this order:\n${platforms.map((p) => `- ${p}: ${PLATFORMS[p].label}. ${PLATFORMS[p].guide} Limit: ${PLATFORMS[p].limit} characters.`).join('\n')}`,
+        },
+      ],
     });
-    const pieces = (Array.isArray(data.pieces) ? data.pieces : []).filter((p) => PLATFORMS[p.platform]).map((p) => checkLimits(readyPiece(p, brief)));
-    const item = { id: crypto.randomUUID(), type: 'pack', brief, angle: data.angle, pieces, createdAt: new Date().toISOString() };
+    const pieces = (Array.isArray(data.pieces) ? data.pieces : [])
+      .filter((p) => PLATFORMS[p.platform])
+      .map((p) => checkLimits(readyPiece(p, brief)));
+    const item = {
+      id: crypto.randomUUID(),
+      type: 'pack',
+      brief,
+      angle: data.angle,
+      pieces,
+      createdAt: new Date().toISOString(),
+    };
     db.push('history', item, 50);
     report(APP_ID, 'content_generated', { pieces: pieces.length, platforms });
     res.json(item);
-  } catch (e) { next(e); }
+  } catch (e) {
+    next(e);
+  }
 });
 
 app.post('/api/calendar', rateLimit({ max: 10 }), async (req, res, next) => {
@@ -213,18 +292,33 @@ app.post('/api/calendar', rateLimit({ max: 10 }), async (req, res, next) => {
       system: SYSTEM,
       tool: calendarTool,
       maxTokens: 4000,
-      messages: [{
-        role: 'user',
-        content: `${briefText(brief)}\n\nPlan 7 days of posts, Monday to Sunday, one post per day, mixing formats. Use only these platforms: ${use.join(', ')}. Captions should be ready to post.`,
-      }],
+      messages: [
+        {
+          role: 'user',
+          content: `${briefText(brief)}\n\nPlan 7 days of posts, Monday to Sunday, one post per day, mixing formats. Use only these platforms: ${use.join(', ')}. Captions should be ready to post.`,
+        },
+      ],
     });
-    const days = (Array.isArray(data.days) ? data.days : []).slice(0, 7)
-      .map((d) => ({ ...d, hook: readyToPost(d.hook, brief), caption: readyToPost(d.caption, brief), cta: readyToPost(d.cta, brief) }));
-    const item = { id: crypto.randomUUID(), type: 'calendar', brief, theme: data.theme, days, createdAt: new Date().toISOString() };
+    const days = (Array.isArray(data.days) ? data.days : []).slice(0, 7).map((d) => ({
+      ...d,
+      hook: readyToPost(d.hook, brief),
+      caption: readyToPost(d.caption, brief),
+      cta: readyToPost(d.cta, brief),
+    }));
+    const item = {
+      id: crypto.randomUUID(),
+      type: 'calendar',
+      brief,
+      theme: data.theme,
+      days,
+      createdAt: new Date().toISOString(),
+    };
     db.push('history', item, 50);
     report(APP_ID, 'calendar_generated', { days: days.length });
     res.json(item);
-  } catch (e) { next(e); }
+  } catch (e) {
+    next(e);
+  }
 });
 
 app.post('/api/rewrite', rateLimit(), async (req, res, next) => {
@@ -232,21 +326,40 @@ app.post('/api/rewrite', rateLimit(), async (req, res, next) => {
     const text = String(req.body?.text || '').slice(0, 4000);
     const instruction = String(req.body?.instruction || '').slice(0, 300);
     const platform = PLATFORMS[req.body?.platform] ? req.body.platform : null;
-    if (!text.trim() || !instruction.trim()) return res.status(400).json({ error: 'text and instruction are required.' });
-    const contact = String(req.body?.contact || '').trim().slice(0, 120);
+    if (!text.trim() || !instruction.trim())
+      return res.status(400).json({ error: 'text and instruction are required.' });
+    const contact = String(req.body?.contact || '')
+      .trim()
+      .slice(0, 120);
     const resp = await getClient().messages.create({
       model: MODEL,
       max_tokens: 1500,
       system: `${SYSTEM}\nYou are editing an existing piece. Return ONLY the revised text, nothing else.${platform ? ` It is a ${PLATFORMS[platform].label}; stay under ${PLATFORMS[platform].limit} characters. ${PLATFORMS[platform].guide}` : ''}`,
-      messages: [{ role: 'user', content: `Text:\n${text}\n\nInstruction: ${instruction}${contact ? `\nContact for calls to action: ${contact}` : ''}` }],
+      messages: [
+        {
+          role: 'user',
+          content: `Text:\n${text}\n\nInstruction: ${instruction}${contact ? `\nContact for calls to action: ${contact}` : ''}`,
+        },
+      ],
     });
     report(APP_ID, 'content_rewritten', { platform });
     res.json({ text: readyToPost(textOf(resp), { contact }) });
-  } catch (e) { next(e); }
+  } catch (e) {
+    next(e);
+  }
 });
 
 app.get('/api/history', (req, res) => {
-  res.json({ history: db.data.history.slice(0, 20).map((h) => ({ id: h.id, type: h.type, business: h.brief.business, offer: h.brief.offer, count: h.pieces?.length || h.days?.length || 0, createdAt: h.createdAt })) });
+  res.json({
+    history: db.data.history.slice(0, 20).map((h) => ({
+      id: h.id,
+      type: h.type,
+      business: h.brief.business,
+      offer: h.brief.offer,
+      count: h.pieces?.length || h.days?.length || 0,
+      createdAt: h.createdAt,
+    })),
+  });
 });
 app.get('/api/history/:id', (req, res) => {
   const item = db.data.history.find((h) => h.id === req.params.id);
