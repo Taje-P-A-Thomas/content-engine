@@ -16,6 +16,7 @@ Part of Tajé Thomas's AI portfolio. Powered by Claude.
 - Character counts are checked in code against each platform's limit (for example 280 for X, 90 for a Google Ads description) and over-limit pieces are flagged.
 - Brand voices (friendly, professional, bold, playful, luxury, Caribbean warm) and presets for a barber, a solar company and a restaurant make it quick to demo.
 - Past packs are saved in Postgres (Neon) and can be reopened.
+- Posts are always ready to publish: an optional phone, WhatsApp or link field fills every call to action, and a check in code removes any leftover placeholder like [WHATSAPP NUMBER] (with no contact, the CTA reads "Send us a DM" style instead).
 
 ## Demo mode and shared interface
 
@@ -47,7 +48,7 @@ See `.env.example`. `ANTHROPIC_API_KEY` and `DATABASE_URL` are required.
 - `GET /api/meta`
 - `POST /api/generate` {brief, platforms}
 - `POST /api/calendar` {brief, platforms}
-- `POST /api/rewrite` {text, instruction, platform}
+- `POST /api/rewrite` {text, instruction, platform, contact}
 - `GET /api/history`, `GET /api/history/:id`
 - `GET /health`
 

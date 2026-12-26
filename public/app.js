@@ -10,13 +10,13 @@ const placeholderHtml = results.innerHTML;
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const PRESETS = {
-  barber: { business: 'Crown & Blade Barbershop', offer: 'Back-to-school special: kids cuts JMD 1,200 every weekday in August, walk-ins welcome', audience: 'Parents in Kingston with school-age boys', goal: 'Fill weekday afternoon chairs', voice: 'caribbean warm', location: 'Kingston, Jamaica', extra: 'Book on WhatsApp' },
-  solar: { business: 'Blue Mahoe Solar', offer: 'Free home solar assessment and battery backup quote this month', audience: 'Homeowners tired of high JPS bills and outages', goal: 'Get consultation bookings', voice: 'professional', location: 'Mandeville, Jamaica', extra: '' },
-  food: { business: 'Pepper Pot Jerk Centre', offer: 'New jerk pork and festival combo, JMD 1,450, Fridays only', audience: 'Office workers and students in New Kingston', goal: 'Lunch-time foot traffic and delivery orders', voice: 'playful', location: 'New Kingston, Jamaica', extra: 'Delivery through our WhatsApp line' },
+  barber: { business: 'Crown & Blade Barbershop', offer: 'Back-to-school special: kids cuts JMD 1,200 every weekday in August, walk-ins welcome', audience: 'Parents in Kingston with school-age boys', goal: 'Fill weekday afternoon chairs', voice: 'caribbean warm', location: 'Kingston, Jamaica', contact: 'WhatsApp +1 876 555 0142', extra: 'Book on WhatsApp' },
+  solar: { business: 'Blue Mahoe Solar', offer: 'Free home solar assessment and battery backup quote this month', audience: 'Homeowners tired of high JPS bills and outages', goal: 'Get consultation bookings', voice: 'professional', location: 'Mandeville, Jamaica', contact: '+1 876 555 0187', extra: '' },
+  food: { business: 'Pepper Pot Jerk Centre', offer: 'New jerk pork and festival combo, JMD 1,450, Fridays only', audience: 'Office workers and students in New Kingston', goal: 'Lunch-time foot traffic and delivery orders', voice: 'playful', location: 'New Kingston, Jamaica', contact: 'WhatsApp +1 876 555 0163', extra: 'Delivery through our WhatsApp line' },
 };
 
 function brief() {
-  return { business: $('business').value, offer: $('offer').value, audience: $('audience').value, goal: $('goal').value, voice: $('voice').value, location: $('location').value, extra: $('extra').value };
+  return { business: $('business').value, offer: $('offer').value, audience: $('audience').value, goal: $('goal').value, voice: $('voice').value, location: $('location').value, contact: $('contact').value, extra: $('extra').value };
 }
 const chosenPlatforms = () => [...document.querySelectorAll('#platforms input:checked')].map((i) => i.value);
 
@@ -103,7 +103,7 @@ results.addEventListener('click', async (e) => {
   const label = e.target.textContent;
   e.target.innerHTML = '<span class="spinner"></span>';
   try {
-    const data = await post('/api/rewrite', { text: bodyEl.innerText, instruction: act, platform: card.dataset.platform });
+    const data = await post('/api/rewrite', { text: bodyEl.innerText, instruction: act, platform: card.dataset.platform, contact: $('contact').value });
     bodyEl.textContent = data.text;
     updateCount(card);
   } catch (err) { alert(err.message); }
