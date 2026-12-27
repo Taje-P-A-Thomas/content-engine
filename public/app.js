@@ -1,8 +1,14 @@
-const form = document.getElementById('brief');
+const form = /** @type {HTMLFormElement} */ (document.getElementById('brief'));
 const results = document.getElementById('results');
 const statusEl = document.getElementById('formStatus');
-const genBtn = document.getElementById('genBtn');
-const calBtn = document.getElementById('calBtn');
+const genBtn = /** @type {HTMLButtonElement} */ (document.getElementById('genBtn'));
+const calBtn = /** @type {HTMLButtonElement} */ (document.getElementById('calBtn'));
+/**
+ * Looks up an element by id. Returns `any` on purpose: the page uses many kinds of element
+ * (inputs, buttons, panels), each checked where it is used.
+ * @param {string} id
+ * @returns {any}
+ */
 const $ = (id) => document.getElementById(id);
 let platformsMeta = {};
 let busy = false;
@@ -58,7 +64,8 @@ function brief() {
     extra: $('extra').value,
   };
 }
-const chosenPlatforms = () => [...document.querySelectorAll('#platforms input:checked')].map((i) => i.value);
+const chosenPlatforms = () =>
+  [...document.querySelectorAll('#platforms input:checked')].map((/** @type {HTMLInputElement} */ i) => i.value);
 
 async function post(url, body) {
   const res = await fetch(url, {
@@ -155,22 +162,23 @@ calBtn.addEventListener('click', async () => {
 });
 
 results.addEventListener('click', async (e) => {
-  const act = e.target.dataset?.act;
+  const clicked = /** @type {HTMLElement} */ (e.target);
+  const act = clicked.dataset?.act;
   if (!act) return;
-  const card = e.target.closest('.piece');
-  const bodyEl = card.querySelector('.body');
+  const card = /** @type {HTMLElement | null} */ (clicked.closest('.piece'));
+  const bodyEl = /** @type {HTMLElement} */ (card.querySelector('.body'));
   if (act === 'copy') {
     const text = [card.querySelector('.title')?.textContent, bodyEl.innerText, card.querySelector('.tags')?.textContent]
       .filter(Boolean)
       .join('\n\n');
     try {
       await navigator.clipboard.writeText(text);
-      e.target.textContent = 'Copied!';
+      clicked.textContent = 'Copied!';
     } catch {
-      e.target.textContent = 'Select & copy';
+      clicked.textContent = 'Select & copy';
     }
     setTimeout(() => {
-      e.target.textContent = 'Copy';
+      clicked.textContent = 'Copy';
     }, 1500);
     return;
   }
@@ -178,8 +186,8 @@ results.addEventListener('click', async (e) => {
   buttons.forEach((b) => {
     b.disabled = true;
   });
-  const label = e.target.textContent;
-  e.target.innerHTML = '<span class="spinner"></span>';
+  const label = clicked.textContent;
+  clicked.innerHTML = '<span class="spinner"></span>';
   try {
     const data = await post('/api/rewrite', {
       text: bodyEl.innerText,
@@ -192,7 +200,7 @@ results.addEventListener('click', async (e) => {
   } catch (err) {
     alert(err.message);
   } finally {
-    e.target.textContent = label;
+    clicked.textContent = label;
     buttons.forEach((b) => {
       b.disabled = false;
     });
@@ -212,12 +220,12 @@ function updateCount(card) {
   pill.className = `pill ${n > limit ? 'bad' : n > limit * 0.9 ? 'warn' : 'ok'}`;
 }
 results.addEventListener('input', (e) => {
-  const card = e.target.closest('.piece');
+  const card = /** @type {HTMLElement | null} */ (/** @type {HTMLElement} */ (e.target).closest('.piece'));
   if (card) updateCount(card);
 });
 
 document.querySelector('.presets').addEventListener('click', (e) => {
-  const p = PRESETS[e.target.dataset?.preset];
+  const p = PRESETS[/** @type {HTMLElement} */ (e.target).dataset?.preset];
   if (!p) return;
   for (const [k, v] of Object.entries(p)) $(k).value = v;
 });

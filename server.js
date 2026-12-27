@@ -132,9 +132,7 @@ function cleanBrief(b = {}) {
     extra: s(b.extra, 500),
   };
   if (!brief.business || !brief.offer) {
-    const e = new Error('Business name and what you are promoting are required.');
-    e.status = 400;
-    throw e;
+    throw Object.assign(new Error('Business name and what you are promoting are required.'), { status: 400 });
   }
   return brief;
 }
@@ -373,5 +371,5 @@ app.use(errorHandler);
 
 // On Vercel the exported app is the function. Locally, `npm start` listens on PORT.
 module.exports = app;
-app._readyToPost = readyToPost; // for tests
+Object.assign(app, { _readyToPost: readyToPost }); // for tests
 if (!process.env.VERCEL) app.listen(PORT, () => console.log(`Content engine running on http://localhost:${PORT}`));

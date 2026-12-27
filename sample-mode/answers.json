@@ -1,0 +1,419 @@
+{
+  "CAT": {
+    "grooming": {
+      "emoji": ["✂️", "💈", "🔥"],
+      "noun": "cut",
+      "place": "chair",
+      "pain": "waiting all day for a trim",
+      "benefit": "leave looking sharp and feeling confident",
+      "tips": [
+        "Book a weekday afternoon to skip the Saturday rush",
+        "A fresh line-up every 2 weeks keeps the cut looking new",
+        "Bring a photo of the style you want, it makes all the difference"
+      ],
+      "bts": "a time-lapse of a full cut, from first clip to the final mirror check",
+      "tags": ["#Barbershop", "#FreshCut", "#JamaicaBarber"],
+      "img": "Close-up of a crisp fade being finished, then the client's big smile in the mirror"
+    },
+    "food": {
+      "emoji": ["🔥", "🍗", "😋"],
+      "noun": "plate",
+      "place": "counter",
+      "pain": "another boring lunch",
+      "benefit": "get real flavour without the long wait",
+      "tips": [
+        "Order ahead on WhatsApp and skip the lunch line",
+        "Pair it with something cold to balance the heat",
+        "Ask about extra sauce, it's the best part"
+      ],
+      "bts": "the grill at full smoke, seasoning going on, the first cut of the day",
+      "tags": ["#JamaicanFood", "#LunchTime", "#FoodieJA"],
+      "img": "Slow-motion shot of the food being plated straight off the grill, steam rising"
+    },
+    "energy": {
+      "emoji": ["☀️", "🔋", "💡"],
+      "noun": "system",
+      "place": "home",
+      "pain": "high JPS bills and outages",
+      "benefit": "cut your power bill and keep the lights on when the grid goes down",
+      "tips": [
+        "Check your last 3 light bills to see your real monthly usage",
+        "A battery backup keeps fridges, fans and Wi-Fi running in an outage",
+        "Roof direction and shade make a big difference, an assessment checks both"
+      ],
+      "bts": "the team on a rooftop install, panels going up row by row",
+      "tags": ["#SolarJamaica", "#CleanEnergy", "#BeatTheBill"],
+      "img": "Drone shot of a rooftop with fresh solar panels, sun glinting, then a homeowner flicking on lights during an outage"
+    },
+    "fitness": {
+      "emoji": ["💪", "🔥", "🏋️"],
+      "noun": "session",
+      "place": "gym floor",
+      "pain": "starting and stopping again",
+      "benefit": "build real strength with people who keep you accountable",
+      "tips": [
+        "Three short sessions a week beats one long one",
+        "Drink water before you feel thirsty",
+        "Track one number, like push-ups, and watch it climb"
+      ],
+      "bts": "a 6 a.m. class warming up, music loud, coach calling the reps",
+      "tags": ["#FitnessJA", "#WorkoutMotivation", "#StrongerTogether"],
+      "img": "Energetic group class mid-workout, coach high-fiving a member"
+    },
+    "home": {
+      "emoji": ["🏠", "🔧", "✅"],
+      "noun": "job",
+      "place": "home",
+      "pain": "a problem that keeps coming back",
+      "benefit": "get it done right the first time",
+      "tips": [
+        "Book before small problems turn into big repairs",
+        "Ask for a written quote before work starts",
+        "Regular servicing saves money over the year"
+      ],
+      "bts": "before-and-after of a recent job, start to finish",
+      "tags": ["#HomeServicesJA", "#JobDoneRight", "#Kingston"],
+      "img": "Split-screen before and after of a finished job"
+    },
+    "retail": {
+      "emoji": ["🛍️", "✨", "🔥"],
+      "noun": "piece",
+      "place": "store",
+      "pain": "searching everywhere for the right piece",
+      "benefit": "find something you'll love wearing",
+      "tips": [
+        "Shop early in the week for the best sizes",
+        "Build an outfit around one statement piece",
+        "Ask us about pieces that aren't on the rails yet"
+      ],
+      "bts": "unboxing the new arrivals and styling them on the rail",
+      "tags": ["#ShopLocalJA", "#NewArrivals", "#JamaicanStyle"],
+      "img": "Flat-lay of the featured pieces on a bright backdrop, then a quick try-on"
+    },
+    "hospitality": {
+      "emoji": ["🌴", "☀️", "🌊"],
+      "noun": "stay",
+      "place": "spot",
+      "pain": "a getaway that doesn't live up to the photos",
+      "benefit": "switch off and actually relax",
+      "tips": [
+        "Mid-week stays are quieter and often better value",
+        "Ask about local spots only the staff know",
+        "Pack light: everything you need is here"
+      ],
+      "bts": "the room being prepared for the next guests, fresh linens and flowers",
+      "tags": ["#VisitJamaica", "#Staycation", "#IslandLife"],
+      "img": "Golden-hour shot of the view from the room, slow pan to a drink on the balcony"
+    },
+    "education": {
+      "emoji": ["📚", "✏️", "🎓"],
+      "noun": "class",
+      "place": "classroom",
+      "pain": "falling behind before exams",
+      "benefit": "go into exams prepared and confident",
+      "tips": [
+        "Twenty minutes of past papers a day adds up fast",
+        "Teach a topic to someone else to really learn it",
+        "Start revision six weeks out, not six days"
+      ],
+      "bts": "a tutor walking through a tricky past-paper question on the board",
+      "tags": ["#CXC", "#StudyTips", "#EducationJA"],
+      "img": "Student at a desk with past papers, then a big smile holding a results slip"
+    },
+    "health": {
+      "emoji": ["🩺", "💙", "✅"],
+      "noun": "visit",
+      "place": "clinic",
+      "pain": "putting off a check-up",
+      "benefit": "get answers and peace of mind",
+      "tips": [
+        "Book routine check-ups at the same time every year",
+        "Write down your questions before your visit",
+        "Bring a list of any medication you take"
+      ],
+      "bts": "the team setting up for the day and a warm welcome at the front desk",
+      "tags": ["#HealthJA", "#Wellness", "#CheckUp"],
+      "img": "Friendly staff welcoming a patient at a bright, clean reception"
+    },
+    "general": {
+      "emoji": ["✨", "🔥", "👉"],
+      "noun": "offer",
+      "place": "shop",
+      "pain": "settling for less",
+      "benefit": "get more for your money",
+      "tips": [
+        "Ask us anything, we're happy to help",
+        "Follow for weekly updates and offers",
+        "Share this with someone who needs it"
+      ],
+      "bts": "the team getting ready for the day",
+      "tags": ["#SupportLocal", "#JamaicaBusiness", "#ShopLocal"],
+      "img": "Bright photo of the product or team with the offer on screen"
+    }
+  },
+  "PRESETS": {
+    "Crown & Blade Barbershop|caribbean warm": {
+      "angle": "Back-to-school confidence starts in the barber chair: a fresh JMD 1,200 trim on a quiet weekday afternoon, so parents skip the Saturday rush.",
+      "pieces": {
+        "instagram": {
+          "title": "",
+          "body": "Wah gwaan, Kingston parents! 👋 Back-to-school season reach, and every youth deserve to walk through that school gate looking SHARP ✂️\n\nAll August, kids cuts are just JMD 1,200, every weekday. Come through in the afternoon when the shop is nice and quiet: no long Saturday wait, no stress.\n\n💈 Walk-ins welcome\n📍 Crown & Blade Barbershop, Kingston\n📲 Book on WhatsApp: [WHATSAPP NUMBER]\n\nFresh trim, big confidence. Make we get dem ready! 🔥",
+          "hashtags": [
+            "#CrownAndBlade",
+            "#BackToSchool",
+            "#KingstonBarber",
+            "#KidsCuts",
+            "#FreshCut",
+            "#JamaicaBarber"
+          ],
+          "cta": "Book on WhatsApp or walk in any weekday afternoon",
+          "image_idea": "Before-and-after of a young client getting a clean fade, ending with him holding up his new school bag and grinning at the mirror. Text: \"Kids cuts JMD 1,200, weekdays in August\"."
+        },
+        "facebook": {
+          "title": "",
+          "body": "Parents, we see you juggling books, uniforms and shoes this August 🙌🏾 Let us handle the trim.\n\nCrown & Blade's back-to-school special: kids cuts for JMD 1,200, every weekday in August. Weekday afternoons are our quietest time, so you're in and out before homework time.\n\nWalk-ins welcome, or book your spot on WhatsApp: [WHATSAPP NUMBER].\n\nTag a parent who needs this! 👇🏾",
+          "hashtags": ["#CrownAndBlade", "#BackToSchool"],
+          "cta": "Book on WhatsApp or tag a parent",
+          "image_idea": "Carousel: 1) offer card \"Kids cuts JMD 1,200 · Weekdays in August\", 2) a barber lining up a young client, 3) three fresh cuts side by side."
+        },
+        "tiktok": {
+          "title": "Back-to-school trim for JMD 1,200? Say less ✂️ #BackToSchool",
+          "body": "HOOK (0-2s): Kid walks in with an overgrown 'fro. [On-screen: \"First day of school is in 2 weeks...\"]\nBEAT 1: Barber spins the chair round, clippers buzzing. [On-screen: \"Kids cuts JMD 1,200\"]\nBEAT 2: Quick time-lapse of the fade coming together. [On-screen: \"Every weekday in August\"]\nBEAT 3: Mirror reveal, kid nods slow, parent gives a thumbs up. [On-screen: \"No Saturday wait\"]\nBEAT 4: Barber points at camera: \"Weekday afternoon, walk-ins welcome.\"\nCTA: \"Book pon WhatsApp, link in bio!\" [On-screen: Crown & Blade, Kingston]",
+          "hashtags": ["#BackToSchool", "#BarberTok", "#KingstonJA", "#FreshCut"],
+          "cta": "Book on WhatsApp, link in bio",
+          "image_idea": "Vertical time-lapse of a fade with a big mirror-reveal moment; trending dancehall audio."
+        },
+        "linkedin": {
+          "title": "",
+          "body": "Small business lesson from our shop floor this summer.\n\nEvery Saturday our chairs are full and the waiting area is packed. Every weekday afternoon? Quiet.\n\nSo instead of turning people away on weekends, we're giving parents a reason to come midweek: kids cuts for JMD 1,200, every weekday in August, walk-ins welcome.\n\nParents skip the queue, the kids are school-ready, and our barbers stay busy all week. Everybody wins.\n\nIf you run a service business, look at your quietest hours. There's usually an offer hiding in there.\n\nCrown & Blade Barbershop, Kingston. Bookings on WhatsApp.",
+          "hashtags": ["#SmallBusinessJA", "#Entrepreneurship", "#Kingston"],
+          "cta": "Book on WhatsApp",
+          "image_idea": "A clean shot of the shop interior on a calm weekday afternoon, one barber mid-cut."
+        },
+        "x": {
+          "title": "",
+          "body": "Back-to-school trims sorted ✂️ Kids cuts JMD 1,200, every weekday in August at Crown & Blade. Skip the Saturday rush, come through in the afternoon. Walk-ins welcome, or book on WhatsApp.",
+          "hashtags": ["#BackToSchool", "#Kingston"],
+          "cta": "Book on WhatsApp",
+          "image_idea": "Square graphic: \"Kids cuts JMD 1,200 · weekdays in August\" over a fresh fade photo."
+        },
+        "whatsapp": {
+          "title": "",
+          "body": "Hi fam 👋🏾\n\n*Back-to-school special at Crown & Blade* ✂️\nKids cuts just *JMD 1,200*, every weekday in August.\n\nCome through in the afternoon: the shop is quiet, so no long wait. Walk-ins welcome!\n\nReply here with a day and time and we'll hold the chair for you 💈",
+          "hashtags": [],
+          "cta": "Reply with a day and time",
+          "image_idea": "Square offer card with the price, dates and a WhatsApp icon."
+        },
+        "email": {
+          "title": "Back-to-school cuts: JMD 1,200, weekdays in August",
+          "body": "Hi [FIRST NAME],\n\nBack-to-school season reach, and we know the list is long: books, uniforms, shoes... Let us take care of the trim.\n\nAll August, kids cuts at Crown & Blade are just JMD 1,200, every weekday. Weekday afternoons are our quietest time, so you won't spend your Saturday in the queue.\n\nWalk-ins are welcome, or book your spot on WhatsApp at [WHATSAPP NUMBER].\n\nSee you in the chair!\nThe Crown & Blade team, Kingston",
+          "hashtags": [],
+          "cta": "Book on WhatsApp",
+          "image_idea": "Header photo of a smiling kid with a fresh cut and a school backpack; one \"Book on WhatsApp\" button."
+        },
+        "google_ads": {
+          "title": "Kids Cuts JMD 1,200 Kingston",
+          "body": "Back-to-school kids cuts every weekday in August. Walk-ins welcome. Book on WhatsApp.",
+          "hashtags": [],
+          "cta": "Book on WhatsApp",
+          "image_idea": "Text ad. Add a call/WhatsApp extension and a location extension for the shop."
+        }
+      }
+    },
+    "Blue Mahoe Solar|professional": {
+      "angle": "Take back control from JPS: a free, no-obligation home assessment shows Mandeville homeowners exactly how much solar and battery backup could save them, and what it would cost.",
+      "pieces": {
+        "instagram": {
+          "title": "",
+          "body": "Your light bill shouldn't be the most stressful envelope in the house.\n\nThis month, Blue Mahoe Solar is offering free home solar assessments and battery backup quotes for homeowners in Mandeville.\n\nIn one visit, we'll:\n☀️ Review your recent JPS bills and real usage\n🔋 Check your roof, shade and the best battery setup for outages\n📄 Give you a clear, written quote, with no obligation\n\nBook your free assessment: [PHONE / BOOKING LINK]",
+          "hashtags": ["#BlueMahoeSolar", "#SolarJamaica", "#Mandeville", "#BatteryBackup", "#CleanEnergy"],
+          "cta": "Book your free assessment",
+          "image_idea": "Drone shot of a Mandeville rooftop with panels installed, then a family kitchen with the lights on while the street is dark."
+        },
+        "facebook": {
+          "title": "",
+          "body": "Another outage, another high bill? You're not alone, Mandeville.\n\nThis month, Blue Mahoe Solar is offering free home solar assessments and battery backup quotes. One of our technicians will review your usage, check your roof and recommend a system sized for your home, with a written quote you can take your time with.\n\nThere's no cost and no obligation.\n\nBook your free assessment: [PHONE / BOOKING LINK]",
+          "hashtags": ["#SolarJamaica", "#Mandeville"],
+          "cta": "Book your free assessment",
+          "image_idea": "Carousel: 1) \"Free assessment this month\" card, 2) technician on a roof with a tablet, 3) sample savings breakdown with [AMOUNT] placeholders."
+        },
+        "tiktok": {
+          "title": "What a free solar assessment actually looks like ☀️",
+          "body": "HOOK (0-2s): Hand holding a JPS bill. [On-screen: \"If this bill stresses you out...\"]\nBEAT 1: Technician arrives, shakes hands at the gate. [On-screen: \"Free home solar assessment\"]\nBEAT 2: Quick shots: checking the roof, measuring shade, reviewing the bill. [On-screen: \"Roof · usage · backup needs\"]\nBEAT 3: Tablet showing a quote screen with figures blurred. [On-screen: \"Written quote, no obligation\"]\nBEAT 4: Outage on the street, lights still on inside. [On-screen: \"Battery backup = lights on\"]\nCTA: \"Book your free assessment this month.\" [On-screen: Blue Mahoe Solar · Mandeville]",
+          "hashtags": ["#SolarJamaica", "#Mandeville", "#EnergyTok", "#BatteryBackup"],
+          "cta": "Book your free assessment",
+          "image_idea": "Vertical documentary-style walkthrough of a real assessment visit, calm voiceover."
+        },
+        "linkedin": {
+          "title": "",
+          "body": "Electricity is one of the biggest monthly costs for Jamaican households, and outages add a cost of their own: spoiled food, lost work, sleepless nights.\n\nAt Blue Mahoe Solar we've found most homeowners don't need a sales pitch. They need clear numbers.\n\nSo this month we're offering free home solar assessments and battery backup quotes in Mandeville. We review actual usage, assess the roof and shading, and provide a written proposal the homeowner can evaluate at their own pace.\n\nIf you or someone you know has been considering solar, now is a practical time to get the facts.\n\nBook an assessment: [PHONE / BOOKING LINK]",
+          "hashtags": ["#RenewableEnergy", "#Jamaica", "#Solar"],
+          "cta": "Book an assessment",
+          "image_idea": "Professional photo of the installation team in front of a completed residential system."
+        },
+        "x": {
+          "title": "",
+          "body": "Tired of high JPS bills and outages? Blue Mahoe Solar is offering free home solar assessments and battery backup quotes in Mandeville this month. No obligation. Book now: [LINK]",
+          "hashtags": ["#SolarJamaica", "#Mandeville"],
+          "cta": "Book now",
+          "image_idea": "Clean graphic: \"Free solar assessment · This month · Mandeville\"."
+        },
+        "whatsapp": {
+          "title": "",
+          "body": "Hello 👋\n\n*Free home solar assessment this month*\nBlue Mahoe Solar will review your JPS bills, check your roof and quote a battery backup for outages, at no cost and no obligation.\n\nReply *ASSESS* with your area in Mandeville and a convenient day, and we'll confirm your visit.",
+          "hashtags": [],
+          "cta": "Reply ASSESS to book",
+          "image_idea": "Square card with a sun icon, \"Free assessment\" and \"This month only\"."
+        },
+        "email": {
+          "title": "Your free solar assessment (this month only)",
+          "body": "Hi [FIRST NAME],\n\nIf high electricity bills and outages are a regular part of life at home, there's a practical way to find out what solar could do for you.\n\nThis month, Blue Mahoe Solar is offering free home solar assessments and battery backup quotes in Mandeville. One visit covers:\n- A review of your recent JPS bills and usage\n- A roof and shading check\n- A battery backup recommendation for outages\n- A written quote, with no obligation\n\nBook your assessment at [PHONE / BOOKING LINK].\n\nKind regards,\nThe Blue Mahoe Solar team",
+          "hashtags": [],
+          "cta": "Book your assessment",
+          "image_idea": "Header: rooftop panels against a blue Mandeville sky, single \"Book my free assessment\" button."
+        },
+        "google_ads": {
+          "title": "Free Solar Assessment",
+          "body": "Cut high JPS bills. Free home assessment and battery backup quote in Mandeville.",
+          "hashtags": [],
+          "cta": "Book now",
+          "image_idea": "Text ad with call extension and a sitelink to \"How solar savings work\"."
+        }
+      }
+    },
+    "Pepper Pot Jerk Centre|playful": {
+      "angle": "\"Friday finally has a flavour\": a JMD 1,450 jerk pork and festival combo that turns the end-of-week lunch break into the highlight of the week.",
+      "pieces": {
+        "instagram": {
+          "title": "",
+          "body": "Friday just got a whole lot spicier 🔥🐷\n\nNEW at Pepper Pot: jerk pork + festival combo for just JMD 1,450. Smoky, sweet, a little bit dangerous... and only on Fridays 😮‍💨\n\nOffice crew, students, anyone who survived the week: you've earned this.\n\n📍 New Kingston\n🛵 Can't leave your desk? Order delivery on our WhatsApp line: [WHATSAPP NUMBER]\n\nSet your Friday alarm now ⏰",
+          "hashtags": ["#PepperPotJerk", "#JerkPork", "#NewKingston", "#FridayLunch", "#JamaicanFood", "#FoodieJA"],
+          "cta": "Order on WhatsApp or stop by on Friday",
+          "image_idea": "Slow-motion of jerk pork being chopped on the board, festival dropping onto the plate, steam and smoke. Text: \"Fridays only · JMD 1,450\"."
+        },
+        "facebook": {
+          "title": "",
+          "body": "Quick question: what's better than Friday? 🤔\n\nFriday with a jerk pork and festival combo. 😋\n\nOur NEW combo is here, JMD 1,450, Fridays only, right in New Kingston. Bring the work crew, bring your study group, or let us bring it to you: order delivery through our WhatsApp line [WHATSAPP NUMBER].\n\nTag the friend who always says \"wah we a eat fi lunch?\" 👇",
+          "hashtags": ["#PepperPotJerk", "#NewKingston"],
+          "cta": "Order on WhatsApp / tag a friend",
+          "image_idea": "Carousel: 1) hero shot of the combo, 2) pork on the grill with smoke, 3) happy office group digging in (with permission)."
+        },
+        "tiktok": {
+          "title": "POV: it's finally Friday and you smell jerk 🔥 #FridayLunch",
+          "body": "HOOK (0-2s): Person at a desk, sniffs the air, slowly turns to camera. [On-screen: \"POV: it's Friday and you smell jerk pork\"]\nBEAT 1: Smash cut to the grill, pork sizzling. [On-screen: \"NEW jerk pork + festival combo\"]\nBEAT 2: Chop chop chop on the board, festival hits the plate. [On-screen: \"JMD 1,450\"]\nBEAT 3: First bite, dramatic slow-mo eye close. [On-screen: \"Fridays only 😮‍💨\"]\nBEAT 4: Delivery rider zooms off. [On-screen: \"Can't leave work? We deliver\"]\nCTA: \"Order on WhatsApp, link in bio!\" [On-screen: Pepper Pot · New Kingston]",
+          "hashtags": ["#FoodTok", "#JerkPork", "#NewKingston", "#FridayLunch"],
+          "cta": "Order on WhatsApp, link in bio",
+          "image_idea": "Vertical, fast-cut, comedic POV with a trending sound; finish on the full plate."
+        },
+        "linkedin": {
+          "title": "",
+          "body": "Team morale idea for Friday that costs less than you'd think: lunch.\n\nPepper Pot Jerk Centre in New Kingston just launched a jerk pork and festival combo for JMD 1,450, available on Fridays.\n\nWe deliver to offices through our WhatsApp line, so you can order for the whole team without anyone leaving their desk.\n\nSmall gesture, big Friday energy. Message us for group orders: [WHATSAPP NUMBER].",
+          "hashtags": ["#NewKingston", "#TeamCulture", "#SupportLocal"],
+          "cta": "Message us for group orders",
+          "image_idea": "Office table spread with combo boxes and a team mid-laugh."
+        },
+        "x": {
+          "title": "",
+          "body": "NEW at Pepper Pot: jerk pork + festival combo, JMD 1,450 🔥 Fridays only in New Kingston. Stuck at your desk? We deliver, order on WhatsApp. Friday, sorted.",
+          "hashtags": ["#JerkPork", "#NewKingston"],
+          "cta": "Order on WhatsApp",
+          "image_idea": "Close-up of the combo with \"Fridays only\" stamp."
+        },
+        "whatsapp": {
+          "title": "",
+          "body": "Hey hey! 👋🔥\n\n*NEW: Jerk pork + festival combo*\nJust *JMD 1,450*, Fridays only at Pepper Pot, New Kingston.\n\nStuck at work? We deliver 🛵\nReply *COMBO* with how many and your office address, and we'll get it to you hot.",
+          "hashtags": [],
+          "cta": "Reply COMBO to order",
+          "image_idea": "Square mouth-watering photo of the combo with the price in the corner."
+        },
+        "email": {
+          "title": "Fridays just got spicier: JMD 1,450 jerk combo",
+          "body": "Hi [FIRST NAME],\n\nWe made Friday better. You're welcome. 😄\n\nOur NEW jerk pork and festival combo is here: smoky jerk pork, sweet golden festival, all for JMD 1,450. The catch? It's only on Fridays.\n\nPop by our New Kingston counter at lunch, or skip the walk and order delivery on our WhatsApp line: [WHATSAPP NUMBER].\n\nSee you Friday!\nThe Pepper Pot crew",
+          "hashtags": [],
+          "cta": "Order on WhatsApp",
+          "image_idea": "Header GIF of the pork being chopped, then a big \"Order on WhatsApp\" button."
+        },
+        "google_ads": {
+          "title": "Jerk Pork Combo JMD 1,450",
+          "body": "New jerk pork and festival combo, Fridays only in New Kingston. Order delivery now.",
+          "hashtags": [],
+          "cta": "Order now",
+          "image_idea": "Text ad with a WhatsApp/call extension and location extension."
+        }
+      }
+    }
+  },
+  "CAL_THEMES": {
+    "Crown & Blade Barbershop": "Back-to-school ready: a week of fresh cuts, parent-friendly tips and reasons to skip the Saturday queue.",
+    "Blue Mahoe Solar": "From bill shock to clear numbers: a week that walks Mandeville homeowners through the free solar assessment.",
+    "Pepper Pot Jerk Centre": "Countdown to Friday: build the hype all week for the new JMD 1,450 jerk pork and festival combo."
+  },
+  "CAL_OVERRIDES": {
+    "Crown & Blade Barbershop": [
+      {
+        "hook": "Back-to-school special is ON! ✂️",
+        "caption": "Kids cuts JMD 1,200, every weekday in August. Weekday afternoons = no long wait. Walk-ins welcome! 💈"
+      },
+      {
+        "hook": "From shaggy to school-ready in 20 minutes",
+        "caption": "Watch one of our barbers turn summer hair into a crisp, school-approved cut. Which style yuh youth want? 👇🏾"
+      },
+      {
+        "hook": "3 ways to keep a cut fresh till mid-term",
+        "caption": "1) Line-up every 2 weeks 2) Soft brush, every morning 3) Durag at night. Save this, parents! 📌"
+      },
+      {
+        "hook": "Parents rate the experience",
+        "caption": "\"[PARENT QUOTE]\" - [PARENT NAME]. Thank you for trusting us with the youths! 🙏🏾"
+      },
+      {
+        "hook": "Friday reminder: beat the Saturday rush",
+        "caption": "Weekday afternoons are still open this week. Kids cuts JMD 1,200, book on WhatsApp: [WHATSAPP NUMBER] 📲"
+      }
+    ],
+    "Pepper Pot Jerk Centre": [
+      {
+        "hook": "Something NEW is coming Friday 👀🔥",
+        "caption": "We cooked up a jerk pork and festival combo. JMD 1,450. Fridays only. Mark your calendar 📅"
+      },
+      {
+        "hook": "Meet the pork 🐷🔥",
+        "caption": "Seasoned overnight, smoked slow, chopped to order. This is why Friday tastes different."
+      },
+      {
+        "hook": "Festival: sweet, crispy, perfect",
+        "caption": "The best partner jerk pork ever had. Hot tip: order ahead on WhatsApp and skip the lunch line 😏"
+      },
+      {
+        "hook": "Office crews, we see you",
+        "caption": "Group lunch on Friday? Message us your order on WhatsApp and we deliver across New Kingston 🛵"
+      },
+      {
+        "hook": "IT'S FRIDAY! Combo day 🔥",
+        "caption": "Jerk pork + festival, JMD 1,450. Counter or delivery, your choice. Order on WhatsApp: [WHATSAPP NUMBER]"
+      }
+    ],
+    "Blue Mahoe Solar": [
+      {
+        "hook": "Free solar assessments are open this month",
+        "caption": "Blue Mahoe Solar will review your JPS bills, check your roof and quote a battery backup, at no cost or obligation."
+      },
+      {
+        "hook": "What happens during an assessment?",
+        "caption": "Bill review, roof and shading check, battery backup sizing, written quote. About one visit, no pressure."
+      },
+      {
+        "hook": "Why your roof direction matters",
+        "caption": "Panels facing the right way, with little shade, produce noticeably more power. Our assessment checks both."
+      },
+      {
+        "hook": "Lights on during the last outage",
+        "caption": "\"[CUSTOMER QUOTE]\" - [CUSTOMER NAME], Mandeville. Battery backup keeps the essentials running."
+      },
+      {
+        "hook": "Assessment slots are filling for this month",
+        "caption": "Book your free home solar assessment and battery backup quote: [PHONE / BOOKING LINK]."
+      }
+    ]
+  }
+}
