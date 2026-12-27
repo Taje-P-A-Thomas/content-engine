@@ -17,6 +17,17 @@ const { cap, lc, trimTo, userText } = require('./sample-mode/text');
 const { rewrite } = require('./sample-mode/rewrites');
 const { hashtags, factsOf, parseBrief, platformsRequested } = require('./sample-mode/brief');
 
+/** @typedef {import('./sample-mode/brief').Facts} Facts */
+/**
+ * How a voice opens, signs off and asks for action, and how many emoji it uses.
+ * @typedef {{ hi: (f: Facts) => string, emo: number, excl: boolean, cta: (f: Facts) => string, sign: string }} Voice
+ */
+/**
+ * A sample brief's hand-written pieces, by platform.
+ * @typedef {{ angle: string, pieces: Record<string, Partial<ContentPiece> & { body: string }> }} Preset
+ */
+
+/** @type {Record<string, number>} */
 const LIMITS = {
   instagram: 2200,
   facebook: 2000,
@@ -30,6 +41,7 @@ const LIMITS = {
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 // ---------- Voice ----------
+/** @type {Record<string, Voice>} */
 const VOICE = {
   friendly: {
     hi: (f) => `Good news, ${f.city}!`,
@@ -74,13 +86,19 @@ const VOICE = {
     sign: 'Bless up!',
   },
 };
+/** @param {string} v */
 const voiceOf = (v) => VOICE[v] || VOICE.friendly;
+/** The voice's i-th emoji for the industry, with a space before it, or "". @param {Facts} f @param {number} [i] */
 const emo = (f, i = 0) => (voiceOf(f.voice).emo > i ? ` ${f.c.emoji[i % f.c.emoji.length]}` : '');
+/** "!" or "." for the voice. @param {Facts} f */
 const bang = (f) => (voiceOf(f.voice).excl ? '!' : '.');
+/** @param {unknown} s */
 const titleCase = (s) => String(s).replace(/\b([a-z])/g, (m, c, i, str) => (str[i - 1] === '-' ? c : c.toUpperCase()));
 
+/** The n-th opening line in the brief's voice. @param {Facts} f @param {number} [n] */
 function hook(f, n = 0) {
   const what = lc(f.headline);
+  /** @type {Record<string, string[]>} */
   const hooks = {
     friendly: [
       `${f.label ? `${f.label}: ${what}` : cap(what)}${f.when && !what.includes(f.when) ? `, ${f.when}` : ''}${bang(f)}`,
@@ -117,19 +135,22 @@ function hook(f, n = 0) {
   return list[n % list.length];
 }
 
+/** @param {Facts} f */
 function benefitLine(f) {
   return (
-    {
+    /** @type {Record<string, string>} */ ({
       professional: `It's a simple way to ${f.c.benefit}.`,
       bold: `${cap(f.c.benefit)}. Simple.`,
       playful: `Side effects include: the urge to ${f.c.benefit}${emo(f, 2)}`,
       luxury: `Designed for those who expect to ${f.c.benefit}.`,
       'caribbean warm': `Come ${f.c.benefit}, no stress.${emo(f, 1)}`,
-    }[f.voice] || `Come ${f.c.benefit}.${emo(f)}`
+    })[f.voice] || `Come ${f.c.benefit}.${emo(f)}`
   );
 }
 
+/** @param {Facts} f */
 function detailsLine(f) {
+  /** @type {string[]} */
   const bits = [];
   if (f.price && !f.headline.includes(f.price)) bits.push(f.price);
   if (f.when && !f.headline.includes(f.when)) bits.push(f.when);
@@ -137,6 +158,12 @@ function detailsLine(f) {
   return bits.length ? `${bits.map(cap).join(' · ')}` : '';
 }
 
+/**
+ * A piece for one platform, written from the brief.
+ * @param {Facts} f
+ * @param {string} platform
+ * @returns {Omit<ContentPiece, 'platform'>}
+ */
 function genPiece(f, platform) {
   const v = voiceOf(f.voice);
   const tags = hashtags(f, platform);
@@ -146,7 +173,7 @@ function genPiece(f, platform) {
     case 'instagram':
       return {
         title: '',
-        body: [
+        body: /** @type {(string | false | undefined)[]} */ ([
           hook(f),
           '',
           `${benefitLine(f)}`,
@@ -155,7 +182,7 @@ function genPiece(f, platform) {
           '',
           `👉 ${v.cta(f)}`,
           v.sign,
-        ]
+        ])
           .filter((x) => x !== false && x !== undefined)
           .join('\n')
           .replace(/\n{3,}/g, '\n\n')
@@ -303,22 +330,25 @@ function genPiece(f, platform) {
   }
 }
 
+/** The hand-written pieces for a sample brief in its own voice, or null. @param {Facts} f */
 function presetFor(f) {
-  return PRESETS[`${f.business}|${f.voice}`] || null;
+  return /** @type {Record<string, Preset>} */ (PRESETS)[`${f.business}|${f.voice}`] || null;
 }
 
+/** @param {Facts} f */
 function angleFor(f) {
   const a =
-    {
+    /** @type {Record<string, string>} */ ({
       professional: `Make the decision easy: show ${f.audience} exactly what ${lc(f.headline)} gives them and how to take the next step.`,
       bold: `Own the moment: ${lc(f.headline)} is the no-brainer ${f.audience} have been waiting for.`,
       playful: `Have fun with it: ${lc(f.headline)} as the treat ${f.audience} didn't know they needed.`,
       luxury: `Quiet confidence: position ${lc(f.headline)} as a considered, premium choice.`,
       'caribbean warm': `Talk to ${f.audience} like a neighbour: ${lc(f.headline)}, with real local warmth.`,
-    }[f.voice] || `Keep it friendly and clear: ${lc(f.headline)} as the easy win for ${f.audience}.`;
+    })[f.voice] || `Keep it friendly and clear: ${lc(f.headline)} as the easy win for ${f.audience}.`;
   return a.replace(/\.\.$/, '.');
 }
 
+/** A content pack for the brief in the request. @param {ClaudeRequest} body */
 function pack(body) {
   const text = userText(body);
   const f = factsOf(parseBrief(text));
@@ -339,6 +369,7 @@ function pack(body) {
 }
 
 // ---------- 7-day calendar ----------
+/** @type {Record<string, string[]>} */
 const TIMES = {
   instagram: ['7:30 PM', '12:30 PM', '8:00 PM'],
   facebook: ['1:00 PM', '7:00 PM'],
@@ -349,6 +380,7 @@ const TIMES = {
   email: ['9:00 AM'],
   google_ads: ['All day'],
 };
+/** @type {Record<string, string[]>} */
 const FORMATS = {
   instagram: ['carousel', 'reel', 'story', 'single image'],
   facebook: ['photo post', 'video', 'event post'],
@@ -360,6 +392,7 @@ const FORMATS = {
   google_ads: ['search ad refresh'],
 };
 
+/** A 7-day calendar for the brief in the request. @param {ClaudeRequest} body */
 function calendar(body) {
   const text = userText(body);
   const f = factsOf(parseBrief(text));
@@ -427,19 +460,21 @@ function calendar(body) {
   });
   // Hand-tuned weeks for the sample briefs.
   const preset = presetFor(f);
-  if (preset && CAL_OVERRIDES[f.business])
-    CAL_OVERRIDES[f.business].forEach((o, i) => {
+  const overrides = /** @type {Record<string, Partial<CalendarDay>[]>} */ (CAL_OVERRIDES)[f.business];
+  if (preset && overrides)
+    overrides.forEach((o, i) => {
       Object.assign(days[i], o);
     });
   const theme = preset
-    ? CAL_THEMES[f.business]
+    ? /** @type {Record<string, string>} */ (CAL_THEMES)[f.business]
     : `${cap(f.label || f.headline)}: one week that moves ${f.audience} from "I saw it" to "${f.contactShort === 'DM us' ? 'I sent a message' : 'I booked'}".`;
   return { theme, days };
 }
 
 module.exports = {
+  /** @param {ClaudeRequest} body */
   respond(body) {
-    const schema = body?.output_config?.format?.schema;
+    const schema = /** @type {{ properties?: { days?: unknown } } | undefined} */ (body?.output_config?.format?.schema);
     if (body?.output_config?.format?.type === 'json_schema') {
       if (schema?.properties?.days) return { json: calendar(body) };
       return { json: pack(body) };

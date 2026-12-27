@@ -13,8 +13,9 @@ const { report } = require('./lib/dashboard');
 const APP_ID = 'content-engine';
 const PORT = process.env.PORT || 3005;
 // Generation history clears at midnight (Jamaica time), so each day's visitors start fresh.
-const db = createStore('content', { history: [] }, { daily: ['history'] });
+const db = createStore('content', /** @type {ContentData} */ ({ history: [] }), { daily: ['history'] });
 
+/** Each platform's label, character limit and writing guide. @type {Record<string, { label: string, limit: number, guide: string }>} */
 const PLATFORMS = {
   instagram: {
     label: 'Instagram caption',
@@ -55,9 +56,11 @@ const PLATFORMS = {
     guide: 'Title is a headline of max 30 characters. Body is a description of max 90 characters. No hashtags.',
   },
 };
+/** @type {Record<string, number>} */
 const TITLE_LIMITS = { google_ads: 30, email: 60 };
 const VOICES = ['friendly', 'professional', 'bold', 'playful', 'luxury', 'caribbean warm'];
 
+/** @type {StructuredTool} */
 const packTool = {
   name: 'content_pack',
   description: 'Return the marketing content pieces.',
@@ -88,6 +91,7 @@ const packTool = {
   },
 };
 
+/** @type {StructuredTool} */
 const calendarTool = {
   name: 'content_calendar',
   description: 'Return a 7-day social media content calendar.',
@@ -116,7 +120,13 @@ const calendarTool = {
   },
 };
 
+/**
+ * The brief from the request, trimmed to size (it needs a business and an offer).
+ * @param {{ [field: string]: unknown }} [b]
+ * @returns {Brief}
+ */
 function cleanBrief(b = {}) {
+  /** @param {unknown} v @param {number} n */
   const s = (v, n) =>
     String(v || '')
       .trim()
@@ -126,7 +136,7 @@ function cleanBrief(b = {}) {
     offer: s(b.offer, 400),
     audience: s(b.audience, 300),
     goal: s(b.goal, 300),
-    voice: VOICES.includes(b.voice) ? b.voice : 'friendly',
+    voice: typeof b.voice === 'string' && VOICES.includes(b.voice) ? b.voice : 'friendly',
     location: s(b.location, 80) || 'Jamaica',
     contact: s(b.contact, 120),
     extra: s(b.extra, 500),
@@ -137,6 +147,7 @@ function cleanBrief(b = {}) {
   return brief;
 }
 
+/** @param {Brief} b */
 function briefText(b) {
   return `BRIEF
 Business: ${b.business}
@@ -165,10 +176,20 @@ const SYSTEM = `You are a senior social media copywriter for small businesses in
 const PH_WORDS =
   'NUMBER|PHONE|WHATSAPP|LINK|URL|WEBSITE|SITE|BOOKING|EMAIL|E-MAIL|ADDRESS|PRICE|COST|DATE|DAY|TIME|AMOUNT|NAME|QUOTE|HANDLE|LOCATION|CODE|DISCOUNT|PERCENT|OFFER|DETAILS?|INSERT|CONTACT|HOURS|DEADLINE|TESTIMONIAL';
 const PH_SRC = `\\[(?=[^\\]a-z]*\\b(?:${PH_WORDS})\\b)[A-Z0-9][A-Z0-9 /&'’._+%-]{0,40}\\]`;
+/** A fresh global regex for placeholders. */
 const PH = () => new RegExp(PH_SRC, 'g');
+/** @param {string} s */
 const hasPH = (s) => new RegExp(PH_SRC).test(s);
 const CONTACT_PH = /\b(NUMBER|PHONE|WHATSAPP|LINK|URL|WEBSITE|SITE|BOOKING|EMAIL|E-MAIL|CONTACT|HANDLE)\b/;
+/** @param {string} v */
 const isLink = (v) => /^(https?:\/\/|www\.)|\.[a-z]{2,}(\/|$)/i.test(v);
+/**
+ * The text with its placeholders filled in or taken out (anything that isn't text is returned as is).
+ * @template T
+ * @param {T} text
+ * @param {{ contact?: string }} [brief]
+ * @returns {T | string}
+ */
 function readyToPost(text, brief = {}) {
   if (typeof text !== 'string' || !text.includes('[')) return text;
   const contact = String(brief.contact || '').trim();
@@ -205,6 +226,7 @@ function readyToPost(text, brief = {}) {
       .trim();
   return out;
 }
+/** @param {ContentPiece} p @param {Brief} brief @returns {ContentPiece} */
 function readyPiece(p, brief) {
   return {
     ...p,
@@ -215,6 +237,7 @@ function readyPiece(p, brief) {
   };
 }
 
+/** @param {ContentPiece} piece @returns {CheckedPiece} */
 function checkLimits(piece) {
   const p = PLATFORMS[piece.platform];
   const tags = (piece.hashtags || []).map((h) => (String(h).startsWith('#') ? h : `#${h}`));
@@ -249,9 +272,13 @@ app.get('/api/meta', (req, res) => {
 app.post('/api/generate', rateLimit({ max: 20 }), async (req, res, next) => {
   try {
     const brief = cleanBrief(req.body?.brief);
-    const platforms = [...new Set((req.body?.platforms || []).filter((p) => PLATFORMS[p]))].slice(0, 6);
+    /** @type {string[]} */
+    const platforms = [...new Set((req.body?.platforms || []).filter((/** @type {string} */ p) => PLATFORMS[p]))].slice(
+      0,
+      6,
+    );
     if (!platforms.length) return res.status(400).json({ error: 'Pick at least one platform.' });
-    const { data } = await structured({
+    const answer = await structured({
       system: SYSTEM,
       tool: packTool,
       maxTokens: 4000,
@@ -262,9 +289,12 @@ app.post('/api/generate', rateLimit({ max: 20 }), async (req, res, next) => {
         },
       ],
     });
+    // Structured outputs return JSON that matches packTool.input_schema.
+    const data = /** @type {{ angle: string, pieces: ContentPiece[] }} */ (answer.data);
     const pieces = (Array.isArray(data.pieces) ? data.pieces : [])
       .filter((p) => PLATFORMS[p.platform])
       .map((p) => checkLimits(readyPiece(p, brief)));
+    /** @type {HistoryItem} */
     const item = {
       id: crypto.randomUUID(),
       type: 'pack',
@@ -284,9 +314,10 @@ app.post('/api/generate', rateLimit({ max: 20 }), async (req, res, next) => {
 app.post('/api/calendar', rateLimit({ max: 10 }), async (req, res, next) => {
   try {
     const brief = cleanBrief(req.body?.brief);
-    const platforms = [...new Set((req.body?.platforms || []).filter((p) => PLATFORMS[p]))];
+    /** @type {string[]} */
+    const platforms = [...new Set((req.body?.platforms || []).filter((/** @type {string} */ p) => PLATFORMS[p]))];
     const use = platforms.length ? platforms : ['instagram', 'facebook', 'tiktok'];
-    const { data } = await structured({
+    const answer = await structured({
       system: SYSTEM,
       tool: calendarTool,
       maxTokens: 4000,
@@ -297,12 +328,15 @@ app.post('/api/calendar', rateLimit({ max: 10 }), async (req, res, next) => {
         },
       ],
     });
+    // Structured outputs return JSON that matches calendarTool.input_schema.
+    const data = /** @type {{ theme: string, days: CalendarDay[] }} */ (answer.data);
     const days = (Array.isArray(data.days) ? data.days : []).slice(0, 7).map((d) => ({
       ...d,
       hook: readyToPost(d.hook, brief),
       caption: readyToPost(d.caption, brief),
       cta: readyToPost(d.cta, brief),
     }));
+    /** @type {HistoryItem} */
     const item = {
       id: crypto.randomUUID(),
       type: 'calendar',

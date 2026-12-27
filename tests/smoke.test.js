@@ -10,7 +10,9 @@ test('exports its Express app and does not listen when VERCEL is set', () => {
 });
 
 describe('Content engine', { skip: SKIP }, () => {
+  /** @type {Awaited<ReturnType<typeof setup>>} */
   let h;
+  /** @type {number} */
   let P;
   const brief = { business: 'Crown & Blade', offer: 'Kids cuts JMD 1,200', voice: 'playful' };
   before(async () => {
@@ -39,11 +41,11 @@ describe('Content engine', { skip: SKIP }, () => {
       body: { brief, platforms: ['instagram', 'x', 'bogus'] },
     });
     assert.equal(r.status, 200, JSON.stringify(r.data));
-    const x = r.data.pieces.find((p) => p.platform === 'x');
+    const x = r.data.pieces.find((/** @type {CheckedPiece} */ p) => p.platform === 'x');
     assert.equal(x.over_limit, true);
     assert.equal(x.limit, 280);
-    assert.ok(r.data.pieces[0].hashtags.every((tag) => tag.startsWith('#')));
-    assert.doesNotMatch(h.mock.calls.at(-1).body.messages[0].content, /bogus/);
+    assert.ok(r.data.pieces[0].hashtags.every((/** @type {string} */ tag) => tag.startsWith('#')));
+    assert.doesNotMatch(h.mock.lastCall().body.messages[0].content, /bogus/);
   });
 
   test('7-day calendar', async () => {

@@ -3,10 +3,17 @@
 const { CAT } = require('./answers.json');
 const { cap, lc } = require('./text');
 
+/** @typedef {(typeof CAT)[keyof typeof CAT]} Category */
+/** @typedef {ReturnType<typeof factsOf>} Facts */
+
+/** How many hashtags each platform gets. @type {Record<string, number>} */
 const TAG_COUNT = { instagram: 6, facebook: 2, tiktok: 4, linkedin: 3, x: 2, whatsapp: 0, email: 0, google_ads: 0 };
 
+/** The brief's fields from the prompt server.js writes (briefText). @param {string} text */
 function parseBrief(text) {
+  /** @param {string} label */
   const get = (label) => ((text.match(new RegExp(`^${label}: (.*)$`, 'm')) || [])[1] || '').trim();
+  /** @param {string} v @param {string} none  what the prompt says when the field was left empty */
   const clean = (v, none) => (!v || v === none ? '' : v);
   return {
     business: get('Business') || 'Your business',
@@ -19,6 +26,7 @@ function parseBrief(text) {
   };
 }
 
+/** @param {string} text */
 function platformsRequested(text) {
   return [...text.matchAll(/^- (instagram|facebook|tiktok|linkedin|x|whatsapp|email|google_ads):/gm)].map((m) => m[1]);
 }
@@ -40,6 +48,7 @@ const CATS = [
   ['health', /clinic|dental|dentist|doctor|pharmacy|physio|therapy|wellness|medical/i],
 ];
 
+/** "Crown & Blade" -> "CrownAndBlade". @param {unknown} s */
 const camel = (s) =>
   String(s)
     .replace(/&/g, ' And ')
@@ -49,6 +58,10 @@ const camel = (s) =>
     .map((w) => w[0].toUpperCase() + w.slice(1))
     .join('');
 
+/**
+ * The facts sample mode writes from: the brief plus the offer, price, timing, industry and contact in it.
+ * @param {ReturnType<typeof parseBrief>} b
+ */
 function factsOf(b) {
   const offer = b.offer.trim();
   const price = (offer.match(/(?:JMD|J\$|US\$|USD|\$)\s?\d[\d,]*(?:\.\d+)?/i) || [])[0] || '';
@@ -73,7 +86,7 @@ function factsOf(b) {
   const city = b.location.split(',')[0].trim() || 'Jamaica';
   const audience =
     lc(b.audience) ||
-    {
+    /** @type {Record<string, string>} */ ({
       grooming: `busy people in ${city}`,
       food: `hungry people around ${city}`,
       energy: `homeowners in ${city}`,
@@ -84,7 +97,7 @@ function factsOf(b) {
       education: 'students and parents',
       health: `families in ${city}`,
       general: `people in ${city}`,
-    }[cat];
+    })[cat];
   const contact = wa
     ? `WhatsApp us${phone ? ` at ${phone}` : ' at [WHATSAPP NUMBER]'}`
     : phone
@@ -109,7 +122,7 @@ function factsOf(b) {
     extras,
     when,
     cat,
-    c: CAT[cat],
+    c: /** @type {Record<string, Category>} */ (CAT)[cat],
     wa,
     phone,
     userTags,
@@ -121,9 +134,11 @@ function factsOf(b) {
   };
 }
 
+/** @param {Facts} f @param {string} platform */
 function hashtags(f, platform) {
   const n = TAG_COUNT[platform] || 0;
   if (!n) return [];
+  /** @type {string[]} */
   const words = [];
   if (f.label) words.push(`#${camel(f.label).replace(/Special$/, '')}`);
   const pool = [

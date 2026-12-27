@@ -3,6 +3,7 @@
 const { lc, trimTo, userText } = require('./text');
 
 // ---------- Rewrites ----------
+/** The platform's character limit named in the system prompt (else 3000). @param {unknown} system */
 function limitFrom(system) {
   const m = String(system).match(/stay under (\d+) characters/);
   return m ? Number(m[1]) : 3000;
@@ -13,16 +14,20 @@ const EMOJIS = ['🔥', '😄', '🎉', '✨', '🙌', '😋', '💥', '🤩'];
 const CTA_RE =
   /whats ?app|\bbook\b|\bcall\b|\border\b|\bdm\b|\blink\b|\breply\b|\bvisit\b|\bshop\b|\bcome through\b|\bwalk-ins?\b/i;
 
+/** @param {string} t @returns {string[]} */
 const splitSentences = (t) =>
   t.split(/(?<=[.!?…](?:\s*\p{Extended_Pictographic}\uFE0F?)*)\s+(?=[^\s\p{Extended_Pictographic}])/u).filter(Boolean);
 
+/** @param {string} t */
 const hasEmoji = (t) => /\p{Extended_Pictographic}/u.test(t);
 
+/** @param {string} l */
 const isGreeting = (l) =>
   /^(hi|hello|hey|wah gwaan|good (morning|afternoon|evening))\b[^.!?\n]{0,25}[!.,]?\s*\p{Extended_Pictographic}*\s*$/iu.test(
     l.trim(),
   );
 
+/** @param {string} text @param {number} limit */
 function shorterText(text, limit) {
   const target = Math.min(limit, Math.max(50, Math.round(text.length * 0.6)));
   const lines = text.split('\n').filter((l) => l.trim());
@@ -59,6 +64,7 @@ function shorterText(text, limit) {
 
 const ASIDES = ['Yes, really.', 'No cap.', 'Trust us on this one.', 'You know you want to.'];
 
+/** @param {string} text @param {number} limit */
 function funText(text, limit) {
   let out = text
     .replace(/\bWe are pleased to (announce|offer)\b/gi, "Guess what?! We're")
@@ -84,6 +90,12 @@ function funText(text, limit) {
   return out.length > limit ? trimTo(out, limit) : out;
 }
 
+/**
+ * The same copy with a new hook.
+ * @param {string} text
+ * @param {number} limit
+ * @param {string} platform  "x", "google_ads" or ""
+ */
 function newVersion(text, limit, platform) {
   const price = (text.match(/(?:JMD|J\$|\$)\s?\d{1,3}(?:,\d{3})*(?:\.\d+)?/) || [])[0];
   const hooks =
@@ -126,6 +138,10 @@ function newVersion(text, limit, platform) {
   return out.length > limit ? trimTo(out, limit) : out;
 }
 
+/**
+ * The text changed as asked (shorter, more fun, a new version, more formal), within the limit.
+ * @param {ClaudeRequest} body  the /api/rewrite request server.js sends
+ */
 function rewrite(body) {
   const text = userText(body);
   const src = ((text.match(/^Text:\n([\s\S]*?)\n\nInstruction:/) || [])[1] || '').trim();

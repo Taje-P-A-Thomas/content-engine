@@ -1,24 +1,36 @@
 const form = /** @type {HTMLFormElement} */ (document.getElementById('brief'));
-const results = document.getElementById('results');
-const statusEl = document.getElementById('formStatus');
+// The page's own elements (all in index.html).
+const results = /** @type {HTMLElement} */ (document.getElementById('results'));
+const statusEl = /** @type {HTMLElement} */ (document.getElementById('formStatus'));
 const genBtn = /** @type {HTMLButtonElement} */ (document.getElementById('genBtn'));
 const calBtn = /** @type {HTMLButtonElement} */ (document.getElementById('calBtn'));
 /**
- * Looks up an element by id. Returns `any` on purpose: the page uses many kinds of element
- * (inputs, buttons, panels), each checked where it is used.
+ * Looks up an element of this page by id (every id used here is in the page).
  * @param {string} id
- * @returns {any}
+ * @returns {HTMLElement}
  */
-const $ = (id) => document.getElementById(id);
+const $ = (id) => /** @type {HTMLElement} */ (document.getElementById(id));
+/** The same for an <input>. @param {string} id */
+const $input = (id) => /** @type {HTMLInputElement} */ ($(id));
+/** The same for a <textarea>. @param {string} id */
+const $area = (id) => /** @type {HTMLTextAreaElement} */ ($(id));
+/** The same for a <select>. @param {string} id */
+const $select = (id) => /** @type {HTMLSelectElement} */ ($(id));
+/** @type {Record<string, { id: string, label: string, limit: number }>} */
 let platformsMeta = {};
 let busy = false;
 const placeholderHtml = results.innerHTML;
 
+/** @param {unknown} s */
 const esc = (s) =>
   String(s ?? '').replace(
     /[&<>"']/g,
-    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+    (c) =>
+      /** @type {Record<string, string>} */ ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[
+        c
+      ],
   );
+/** The sample briefs' form values, by preset button. @type {Record<string, Record<string, string>>} */
 const PRESETS = {
   barber: {
     business: 'Crown & Blade Barbershop',
@@ -54,19 +66,26 @@ const PRESETS = {
 
 function brief() {
   return {
-    business: $('business').value,
-    offer: $('offer').value,
-    audience: $('audience').value,
-    goal: $('goal').value,
-    voice: $('voice').value,
-    location: $('location').value,
-    contact: $('contact').value,
-    extra: $('extra').value,
+    business: $input('business').value,
+    offer: $area('offer').value,
+    audience: $input('audience').value,
+    goal: $input('goal').value,
+    voice: $select('voice').value,
+    location: $input('location').value,
+    contact: $input('contact').value,
+    extra: $input('extra').value,
   };
 }
 const chosenPlatforms = () =>
-  [...document.querySelectorAll('#platforms input:checked')].map((/** @type {HTMLInputElement} */ i) => i.value);
+  [...document.querySelectorAll('#platforms input:checked')].map((i) => /** @type {HTMLInputElement} */ (i).value);
 
+/**
+ * POST JSON and return the JSON answer (throws with the server's message when it fails).
+ * @template T  the answer's shape (from the type on the variable it is saved in)
+ * @param {string} url
+ * @param {unknown} body
+ * @returns {Promise<T>}
+ */
 async function post(url, body) {
   const res = await fetch(url, {
     method: 'POST',
@@ -77,6 +96,7 @@ async function post(url, body) {
   if (!res.ok) throw new Error(data.error || 'Request failed');
   return data;
 }
+/** @param {boolean} on @param {string} [text] */
 function setBusy(on, text = '') {
   busy = on;
   genBtn.disabled = on;
@@ -88,12 +108,14 @@ function setBusy(on, text = '') {
   statusEl.innerHTML = on ? `<span class="spinner dark"></span> ${esc(text)}` : esc(text);
 }
 
+/** @param {CheckedPiece} piece */
 function counter(piece) {
   if (!piece.limit) return '';
   const cls = piece.over_limit ? 'bad' : piece.chars > piece.limit * 0.9 ? 'warn' : 'ok';
   return `<span class="pill ${cls}" data-count>${piece.chars} / ${piece.limit}</span>`;
 }
 
+/** @param {{ angle: string, pieces: CheckedPiece[] }} data */
 function renderPack(data) {
   results.innerHTML = `
     <div class="angle"><strong>Big idea:</strong> ${esc(data.angle)}</div>
@@ -117,6 +139,7 @@ function renderPack(data) {
       .join('')}`;
 }
 
+/** @param {{ theme: string, days: CalendarDay[] }} data */
 function renderCalendar(data) {
   results.innerHTML = `
     <div class="angle"><strong>This week's theme:</strong> ${esc(data.theme)}</div>
@@ -146,7 +169,7 @@ form.addEventListener('submit', async (e) => {
     renderPack(await post('/api/generate', { brief: brief(), platforms }));
     setBusy(false, 'Done. Click into any post to edit it.');
   } catch (err) {
-    setBusy(false, `⚠️ ${err.message}`);
+    setBusy(false, `⚠️ ${/** @type {Error} */ (err).message}`);
   }
 });
 
@@ -157,7 +180,7 @@ calBtn.addEventListener('click', async () => {
     renderCalendar(await post('/api/calendar', { brief: brief(), platforms: chosenPlatforms() }));
     setBusy(false, 'Your 7-day plan is ready.');
   } catch (err) {
-    setBusy(false, `⚠️ ${err.message}`);
+    setBusy(false, `⚠️ ${/** @type {Error} */ (err).message}`);
   }
 });
 
@@ -165,7 +188,8 @@ results.addEventListener('click', async (e) => {
   const clicked = /** @type {HTMLElement} */ (e.target);
   const act = clicked.dataset?.act;
   if (!act) return;
-  const card = /** @type {HTMLElement | null} */ (clicked.closest('.piece'));
+  // Every action button sits in a piece's card.
+  const card = /** @type {HTMLElement} */ (clicked.closest('.piece'));
   const bodyEl = /** @type {HTMLElement} */ (card.querySelector('.body'));
   if (act === 'copy') {
     const text = [card.querySelector('.title')?.textContent, bodyEl.innerText, card.querySelector('.tags')?.textContent]
@@ -189,16 +213,17 @@ results.addEventListener('click', async (e) => {
   const label = clicked.textContent;
   clicked.innerHTML = '<span class="spinner"></span>';
   try {
+    /** @type {{ text: string }} */
     const data = await post('/api/rewrite', {
       text: bodyEl.innerText,
       instruction: act,
       platform: card.dataset.platform,
-      contact: $('contact').value,
+      contact: $input('contact').value,
     });
     bodyEl.textContent = data.text;
     updateCount(card);
   } catch (err) {
-    alert(err.message);
+    alert(/** @type {Error} */ (err).message);
   } finally {
     clicked.textContent = label;
     buttons.forEach((b) => {
@@ -207,15 +232,17 @@ results.addEventListener('click', async (e) => {
   }
 });
 
+/** The character count of a piece after an edit. @param {HTMLElement} card */
 function updateCount(card) {
   const limit = Number(card.dataset.limit);
   const pill = card.querySelector('[data-count]');
   if (!limit || !pill) return;
   const tags = card.querySelector('.tags')?.textContent || '';
+  const body = /** @type {HTMLElement} */ (card.querySelector('.body'));
   const n =
     card.dataset.platform === 'google_ads'
-      ? card.querySelector('.body').innerText.length
-      : (card.querySelector('.body').innerText + (tags ? `\n\n${tags}` : '')).length;
+      ? body.innerText.length
+      : (body.innerText + (tags ? `\n\n${tags}` : '')).length;
   pill.textContent = `${n} / ${limit}`;
   pill.className = `pill ${n > limit ? 'bad' : n > limit * 0.9 ? 'warn' : 'ok'}`;
 }
@@ -224,15 +251,18 @@ results.addEventListener('input', (e) => {
   if (card) updateCount(card);
 });
 
-document.querySelector('.presets').addEventListener('click', (e) => {
-  const p = PRESETS[/** @type {HTMLElement} */ (e.target).dataset?.preset];
+/** @type {HTMLElement} */ (document.querySelector('.presets')).addEventListener('click', (e) => {
+  const p = PRESETS[String(/** @type {HTMLElement} */ (e.target).dataset?.preset)];
   if (!p) return;
-  for (const [k, v] of Object.entries(p)) $(k).value = v;
+  // Each key is the id of one of the brief's fields.
+  for (const [k, v] of Object.entries(p))
+    /** @type {HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement} */ ($(k)).value = v;
 });
 
 (async () => {
+  /** @type {{ voices: string[], platforms: { id: string, label: string, limit: number }[] }} */
   const meta = await (await fetch('/api/meta')).json();
-  $('voice').innerHTML = meta.voices
+  $select('voice').innerHTML = meta.voices
     .map((v) => `<option value="${esc(v)}">${esc(v[0].toUpperCase() + v.slice(1))}</option>`)
     .join('');
   const defaults = ['instagram', 'facebook', 'tiktok', 'whatsapp'];
@@ -248,7 +278,7 @@ document.querySelector('.presets').addEventListener('click', (e) => {
   const LIMIT_MSG = 'Up to 6 platforms at a time.';
   $('platforms').addEventListener('change', (e) => {
     if (chosenPlatforms().length > 6) {
-      e.target.checked = false;
+      /** @type {HTMLInputElement} */ (e.target).checked = false;
       statusEl.textContent = LIMIT_MSG;
     } else if (statusEl.textContent === LIMIT_MSG) statusEl.textContent = ''; // back within the limit: clear the warning
   });
