@@ -8,12 +8,16 @@ const { MODEL, getClient, textOf, structured, errorHandler, useDemo, aiStatus } 
 useDemo(require('./demo'));
 const { createStore, dataMiddleware } = require('./lib/store');
 const { rateLimit } = require('./lib/ratelimit');
+const { accountMiddleware, accountRoutes } = require('./lib/account-routes');
 const { report } = require('./lib/dashboard');
 
 const APP_ID = 'content-engine';
 const PORT = process.env.PORT || 3005;
 // Generation history clears at midnight (Jamaica time), so each day's visitors start fresh.
-const db = createStore('content', /** @type {ContentData} */ ({ history: [] }), { daily: ['history'] });
+const db = createStore('content', /** @type {ContentData} */ ({ history: [] }), {
+  daily: ['history'],
+  perAccount: true, // a signed-in member's posts and calendars are saved to their account
+});
 
 /** Each platform's label, character limit and writing guide. @type {Record<string, { label: string, limit: number, guide: string }>} */
 const PLATFORMS = {
@@ -259,6 +263,9 @@ app.set('trust proxy', 1);
 app.use(express.json({ limit: '50kb' }));
 app.use(express.static(path.join(__dirname, 'public'))); // local only: on Vercel, public/ is served by the CDN
 app.get('/api/ai-status', (req, res) => res.json(aiStatus()));
+// Accounts: who is signed in (before the data, so a member's request loads their own workspace).
+app.use(accountMiddleware(APP_ID));
+app.use('/api/account', accountRoutes(APP_ID));
 app.use(dataMiddleware());
 
 app.get('/api/meta', (req, res) => {
