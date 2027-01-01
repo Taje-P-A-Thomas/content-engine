@@ -8,7 +8,7 @@ Build a Node 20+ Express app: an AI social media content engine for small busine
 - Frontend (plain HTML/CSS/JS): a brief form (business, offer, audience, call to action, voice, language notes, platforms) with presets, results as one card per platform with character count vs limit, copy buttons and quick rewrites, a 7-day calendar view, and history.
 - Backend: POST /api/generate asks Claude for structured output (a JSON schema named content_pack) returning one piece per platform (hook, body, cta, hashtags, image_idea, plus a title for Google Ads). Validate platforms, max 6 per request. Check length limits in code and flag over-limit pieces. POST /api/calendar asks for structured output content_calendar (theme + 7 days). POST /api/rewrite rewrites one piece.
 - Use @anthropic-ai/sdk with ANTHROPIC_API_KEY and CLAUDE_MODEL. Save history in Postgres (lib/store.js). Report content_generated, calendar_generated and content_rewritten to the dashboard. Rate limit, GET /health.
-- Footer: "Built by Tajé Thomas · AI automation portfolio".
+- Footer: "Designed and Developed by Tajé Pierre André Thomas · AI automation portfolio".
 
 Project conventions:
 - No frontend framework or build step. Static files are served from /public.

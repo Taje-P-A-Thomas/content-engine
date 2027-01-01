@@ -4,7 +4,7 @@
 
 Fill in a short brief (business, offer, audience, voice) and get ready-to-post content for up to six platforms at once: Instagram, Facebook, TikTok, LinkedIn, X, WhatsApp status, email and Google Ads. It can also plan a 7-day posting calendar and rewrite any piece on request.
 
-Part of Tajé Thomas's AI portfolio. Powered by Claude.
+Part of Tajé Thomas's AI portfolio. Designed and Developed by Tajé Pierre André Thomas. Powered by Claude.
 
 **Live demo:** https://taje-content-engine.vercel.app  
 **Portfolio pillar:** AI & Software Systems  
